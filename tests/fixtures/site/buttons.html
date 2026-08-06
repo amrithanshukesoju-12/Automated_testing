@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Buttons Page</title>
+</head>
+<body>
+  <header><nav aria-label="primary"><a href="/index.html">Home</a></nav></header>
+  <main>
+    <h1>Buttons</h1>
+    <p>One button is well-behaved; the other throws a JavaScript error on click.</p>
+    <!-- Well-behaved button: updates the DOM, no errors. -->
+    <button id="ok-btn" onclick="document.getElementById('out').textContent = 'clicked ok';">Safe action</button>
+    <!-- Seeded defect: calls an undefined function -> uncaught error on click. -->
+    <button id="bad-btn" onclick="thisFunctionDoesNotExist();">Break things</button>
+    <p id="out"></p>
+  </main>
+  <footer><p>&copy; 2026 Fixture Co.</p></footer>
+</body>
+</html>

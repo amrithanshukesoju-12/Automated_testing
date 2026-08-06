@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": {
+      "PLAYWRIGHT_BROWSERS_PATH": "${workspaceFolder}/.pw-browsers"
+    }
+  },
+  "presentation": {
+    "reveal": "always",
+    "panel": "dedicated",
+    "clear": true
+  },
+  "tasks": [
+    {
+      "label": "QA: Run agent (ask for URL)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "qa_agent",
+        "${input:url}",
+        "${input:aiFlag}"
+      ],
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "QA: Run agent (headed / watch browser)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "qa_agent",
+        "${input:url}",
+        "--headed",
+        "${input:aiFlag}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "QA: Live companion (attach to my Chrome)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "qa_agent", "--live"],
+      "problemMatcher": []
+    },
+    {
+      "label": "QA: Show team roster",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "qa_agent", "--show-team"],
+      "problemMatcher": []
+    },
+    {
+      "label": "QA: Unit tests (fast, no browser)",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "pytest", "tests/test_unit.py", "-q"],
+      "problemMatcher": []
+    },
+    {
+      "label": "QA: Full test suite",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["-m", "pytest", "-q"],
+      "problemMatcher": []
+    },
+    {
+      "label": "QA: Open latest report",
+      "type": "shell",
+      "command": "open",
+      "args": ["$(ls -td ${workspaceFolder}/reports/*/ | head -1)report.html"],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "url",
+      "type": "promptString",
+      "description": "URL to test",
+      "default": "https://example.com"
+    },
+    {
+      "id": "aiFlag",
+      "type": "pickString",
+      "description": "AI test planning (needs OPENAI_API_KEY) or heuristic-only?",
+      "options": ["--no-ai", ""],
+      "default": "--no-ai"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Non-deterministic Page</title>
+</head>
+<body>
+  <header><nav aria-label="primary"><a href="/index.html">Home</a></nav></header>
+  <main>
+    <h1>Non-deterministic Output</h1>
+    <p>This page renders different content on every load, so its output is inconsistent.</p>
+    <!-- Seeded defect: content changes each load -> consistency check should FAIL,
+         while stability (loads without error) should PASS. -->
+    <p id="rng"></p>
+  </main>
+  <script>
+    document.getElementById("rng").textContent =
+      "Random token: " + Math.random().toString(36).slice(2) + "-" + Date.now();
+  </script>
+  <footer><p>&copy; 2026 Fixture Co.</p></footer>
+</body>
+</html>

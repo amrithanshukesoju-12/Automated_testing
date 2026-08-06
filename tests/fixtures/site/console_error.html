@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Console Error Page</title>
+  <!-- Seeded defect: this asset returns HTTP 404 (network failure + console error). -->
+  <script src="/does-not-exist.js"></script>
+</head>
+<body>
+  <header><nav aria-label="primary"><a href="/index.html">Home</a></nav></header>
+  <main>
+    <h1>Page With Errors</h1>
+    <p>This page intentionally throws a JavaScript error on load.</p>
+  </main>
+  <script>
+    // Seeded defect: uncaught reference error -> pageerror.
+    undefinedFunctionThatDoesNotExist();
+  </script>
+</body>
+</html>

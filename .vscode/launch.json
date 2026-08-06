@@ -1,0 +1,59 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "QA: Debug agent (ask for URL)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "qa_agent",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "args": ["${input:url}", "${input:aiFlag}"],
+      "env": {
+        "PLAYWRIGHT_BROWSERS_PATH": "${workspaceFolder}/.pw-browsers"
+      }
+    },
+    {
+      "name": "QA: Debug agent (headed)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "qa_agent",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "args": ["${input:url}", "--headed", "${input:aiFlag}"],
+      "env": {
+        "PLAYWRIGHT_BROWSERS_PATH": "${workspaceFolder}/.pw-browsers"
+      }
+    },
+    {
+      "name": "QA: Debug integration tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "args": ["tests/test_integration.py", "-q", "-s"],
+      "env": {
+        "PLAYWRIGHT_BROWSERS_PATH": "${workspaceFolder}/.pw-browsers"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "url",
+      "type": "promptString",
+      "description": "URL to test",
+      "default": "https://example.com"
+    },
+    {
+      "id": "aiFlag",
+      "type": "pickString",
+      "description": "AI planning or heuristic-only?",
+      "options": ["--no-ai", ""],
+      "default": "--no-ai"
+    }
+  ]
+}

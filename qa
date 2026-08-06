@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Convenience wrapper so you can run the QA agent without retyping env setup.
+#
+# Usage:
+#   ./qa https://your-site.com               # run (heuristic mode)
+#   ./qa https://your-site.com --headed      # watch the browser
+#   ./qa https://your-site.com --ai          # enable AI planning (needs OPENAI_API_KEY)
+#   ./qa --team                              # show the agent roster
+#   ./qa --live                              # live companion (attach to your Chrome)
+#   ./qa --open                              # open the most recent HTML report
+#   ./qa --test                              # fast unit tests
+#
+# Any extra flags are passed straight through to `python -m qa_agent`.
+
+set -euo pipefail
+cd "$(dirname "$0")"
+
+export PLAYWRIGHT_BROWSERS_PATH="$PWD/.pw-browsers"
+PY="$PWD/.venv/bin/python"
+
+if [[ ! -x "$PY" ]]; then
+  echo "No venv found. Run 'make setup' first." >&2
+  exit 1
+fi
+
+case "${1:-}" in
+  --open)
+    latest="$(ls -td reports/*/ 2>/dev/null | head -1 || true)"
+    if [[ -z "$latest" ]]; then echo "No reports yet." >&2; exit 1; fi
+    echo "Opening ${latest}report.html"
+    open "${latest}report.html"
+    exit 0
+    ;;
+  --team)
+    exec "$PY" -m qa_agent --show-team
+    ;;
+  --test)
+    exec "$PY" -m pytest tests/test_unit.py -q
+    ;;
+  "" )
+    echo "Usage: ./qa <url> [--headed] [--ai] | ./qa --team | ./qa --live | ./qa --open | ./qa --test" >&2
+    exit 2
+    ;;
+esac
+
+# Default: pass everything through. Convert our friendly --ai into "no flag",
+# and default to --no-ai when the user didn't ask for AI.
+args=()
+want_ai=0
+for a in "$@"; do
+  if [[ "$a" == "--ai" ]]; then want_ai=1; else args+=("$a"); fi
+done
+if [[ "$want_ai" -eq 0 ]]; then args+=("--no-ai"); fi
+
+exec "$PY" -m qa_agent "${args[@]}"
